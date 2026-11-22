@@ -1,0 +1,35 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${workspaceFolder}/.vscode/browse.vc.db",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/meirain/ros2_ws/install/realsense2_camera/include/**",
+        "/home/meirain/ros2_ws/install/realsense2_camera_msgs/include/**",
+        "/home/meirain/ros2_ws/install/ov_msckf/include/**",
+        "/home/meirain/ros2_ws/install/ov_init/include/**",
+        "/home/meirain/ros2_ws/install/ov_eval/include/**",
+        "/home/meirain/ros2_ws/install/ov_core/include/**",
+        "/home/meirain/ros2_ws/install/fast_lio/include/**",
+        "/home/meirain/ros2_ws/install/livox_ros_driver2/include/**",
+        "/home/meirain/ros2_ws/install/camera_models/include/**",
+        "/opt/ros/jazzy/include/**",
+        "/home/meirain/ros2_ws/3rdparty/Livox-SDK2/include/**",
+        "/home/meirain/ros2_ws/3rdparty/librealsense/include/**",
+        "/home/meirain/ros2_ws/src/drivers/realsense-ros/realsense2_camera/include/**",
+        "/home/meirain/ros2_ws/src/drivers/realsense-ros/realsense2_rgbd_plugin/include/**",
+        "/home/meirain/ros2_ws/src/localization/fast-lio2/include/**",
+        "/home/meirain/ros2_ws/src/localization/vins-fusion/camera_models/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ros2",
+      "intelliSenseMode": "gcc-arm64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}

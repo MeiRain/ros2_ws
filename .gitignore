@@ -1,0 +1,16 @@
+# ROS 2 colcon outputs
+/build/
+/install/
+/log/
+
+# VS Code C/C++ index
+/.vscode/browse.vc.db*
+
+# Independently managed Git repositories
+/3rdparty/Livox-SDK2/
+/3rdparty/librealsense/
+/src/drivers/livox-ros/
+/src/drivers/realsense-ros/
+/src/localization/fast-lio2/
+/src/localization/openvins/
+/src/localization/vins-fusion/
