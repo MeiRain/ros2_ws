@@ -1,0 +1,6 @@
+[submodule "src/drivers/realsense-ros"]
+	path = src/drivers/realsense-ros
+	url = https://github.com/MeiRain/realsense-ros.git
+[submodule "src/localization/vins-fusion"]
+	path = src/localization/vins-fusion
+	url = https://github.com/MeiRain/VINS-Fusion.git
