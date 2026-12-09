@@ -13,3 +13,9 @@
 [submodule "src/drivers/livox-ros"]
 	path = src/drivers/livox-ros
 	url = https://github.com/Livox-SDK/livox_ros_driver2.git
+[submodule "src/localization/fast-lio2"]
+	path = src/localization/fast-lio2
+	url = https://github.com/MeiRain/fast-lio2.git
+[submodule "src/localization/openvins"]
+	path = src/localization/openvins
+	url = https://github.com/MeiRain/openvins.git

@@ -5,7 +5,3 @@
 
 # VS Code C/C++ index
 /.vscode/browse.vc.db*
-
-# Independently managed Git repositories
-/src/localization/fast-lio2/
-/src/localization/openvins/
