@@ -3,5 +3,14 @@
 /install/
 /log/
 
+# VINS-Fusion trajectory output
+/vio.csv
+
+# Python launch bytecode
+/src/bringup/**/__pycache__/
+
 # VS Code C/C++ index
 /.vscode/browse.vc.db*
+
+# Independently managed Git repositories
+/src/localization/openvins_micoair/
