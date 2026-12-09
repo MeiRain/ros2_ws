@@ -10,3 +10,6 @@
 [submodule "3rdparty/Livox-SDK2"]
 	path = 3rdparty/Livox-SDK2
 	url = https://github.com/Livox-SDK/Livox-SDK2.git
+[submodule "src/drivers/livox-ros"]
+	path = src/drivers/livox-ros
+	url = https://github.com/Livox-SDK/livox_ros_driver2.git

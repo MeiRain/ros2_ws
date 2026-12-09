@@ -7,6 +7,5 @@
 /.vscode/browse.vc.db*
 
 # Independently managed Git repositories
-/src/drivers/livox-ros/
 /src/localization/fast-lio2/
 /src/localization/openvins/
