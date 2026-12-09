@@ -4,3 +4,6 @@
 [submodule "src/localization/vins-fusion"]
 	path = src/localization/vins-fusion
 	url = https://github.com/MeiRain/VINS-Fusion.git
+[submodule "3rdparty/librealsense"]
+	path = 3rdparty/librealsense
+	url = https://github.com/realsenseai/librealsense.git
