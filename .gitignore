@@ -9,12 +9,9 @@
 # Python launch bytecode
 /src/bringup/**/__pycache__/
 
-# VS Code C/C++ index
-/.vscode/browse.vc.db*
-
 # Local notes and editor settings
-/.codex/openvins_file_comparison.md
-/.vscode/settings.json
+/.codex
+/.vscode
 
 # Independently managed Git repositories
 /src/localization/openvins_micoair/
