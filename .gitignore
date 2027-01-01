@@ -6,6 +6,11 @@
 # VINS-Fusion trajectory output
 /vio.csv
 
+# D435i calibration recordings
+/others/d435i/imu_noise_calib/
+/others/d435i/stereo_calib/
+/others/d435i/stereo_imu_calib/
+
 # Python launch bytecode
 /src/bringup/**/__pycache__/
 

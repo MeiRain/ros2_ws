@@ -16,4 +16,6 @@ install(
   PATTERN "__pycache__" EXCLUDE
 )
 
+install(PROGRAMS scripts/record_calibration DESTINATION lib/${PROJECT_NAME})
+
 ament_package()
