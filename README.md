@@ -114,3 +114,24 @@ build_pkg bringup
 ```bash
 source ~/ros2_ws/install/setup.bash
 ```
+
+## 树莓派 5 上运行 D435i + VINS，在 Mac 上显示
+
+树莓派使用 Ubuntu 24.04 ARM64 和 ROS 2 Jazzy。编译好 `realsense2_camera`、`camera_models`、`vins` 和 `bringup` 后，在树莓派上安装 Bridge 和图像压缩插件。
+
+```bash
+sudo apt install ros-jazzy-foxglove-bridge ros-jazzy-compressed-image-transport
+source ~/ros2_ws/install/setup.bash
+ros2 launch bringup vio_d435i.launch.py
+```
+
+在另一个终端启动 Foxglove Bridge。
+
+```bash
+source ~/ros2_ws/install/setup.bash
+ros2 launch bringup foxglove.launch.py
+```
+
+在同一局域网的 Mac 上打开 Foxglove Desktop，选择 **Open connection → Foxglove WebSocket**，填入 `ws://<树莓派 IP>:8765`。在 3D 面板将固定参考系和显示参考系都设为 `world`，开启 `/path`。可在同一面板开启 `/d435i/depth/cloud` 查看深度点云，也可在 Image 面板选择 `/d435i/infra1/image_rect_raw/compressed` 查看左目。 [Foxglove ROS 2 连接说明](https://docs.foxglove.dev/docs/getting-started/frameworks/ros2)
+
+Bridge 默认监听 TCP `8765`，可用 `port` 和 `address` 指定端口与监听地址。最新的 D435i 内参、外参和 IMU 参数见 VINS-Fusion 子模块的标定记录。 [D435i 标定记录](src/localization/vins-fusion/config/realsense_d435i/README.md)

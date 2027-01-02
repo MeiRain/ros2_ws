@@ -18,14 +18,16 @@ colcon build --packages-select bringup --symlink-install
 
 ```bash
 # 纯双目，左右红外 6 Hz
-ros2 run bringup record_calibration stereo
+python3 ~/ros2_ws/src/bringup/scripts/record_calibration.py stereo
 
 # 双目 + IMU，左右红外 30 Hz、合成 IMU 约 200 Hz
-ros2 run bringup record_calibration stereo_imu
+python3 ~/ros2_ws/src/bringup/scripts/record_calibration.py stereo_imu
 
 # 静置 IMU 噪声测量，约 200 Hz
-ros2 run bringup record_calibration imu_noise
+python3 ~/ros2_ws/src/bringup/scripts/record_calibration.py imu_noise
 ```
+
+也可用 `ros2 run bringup record_calibration stereo` 等命令启动安装后的脚本。修改脚本后，重新编译 `bringup` 才能更新这个入口。
 
 命令会启动相机，收到所有话题后提示「开始录制」，随后显示动作建议、录制时长和各路平均频率。按一次 **Ctrl+C** 停止并自动转换，等终端显示「转换完成」。
 

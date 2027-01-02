@@ -19,3 +19,9 @@
 [submodule "src/localization/openvins"]
 	path = src/localization/openvins
 	url = https://github.com/MeiRain/openvins.git
+[submodule "src/drivers/uxrce-dds_agent"]
+	path = src/drivers/uxrce-dds_agent
+	url = https://github.com/eProsima/Micro-XRCE-DDS-Agent.git
+[submodule "src/interfaces/px4_msgs"]
+	path = src/interfaces/px4_msgs
+	url = https://github.com/PX4/px4_msgs.git

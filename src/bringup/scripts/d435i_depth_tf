@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+
+import math
+
+import cv2
+from geometry_msgs.msg import Point, Pose, TransformStamped
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.time import Time
+from tf2_geometry_msgs import do_transform_pose
+from tf2_ros import Buffer, StaticTransformBroadcaster, TransformException, TransformListener
+
+
+class D435iDepthTransform(Node):
+    def __init__(self):
+        super().__init__("d435i_depth_tf")
+        config_path = self.declare_parameter("vins_config", "").value
+        storage = cv2.FileStorage(config_path, cv2.FILE_STORAGE_READ)
+        try:
+            matrix = storage.getNode("body_T_cam0").mat() if storage.isOpened() else None
+        finally:
+            storage.release()
+        if matrix is None or matrix.shape != (4, 4) or not all(map(math.isfinite, matrix.flat)):
+            self.get_logger().warning(f"Cannot find a valid body_T_cam0 in {config_path}")
+            return
+
+        self.body_from_camera = TransformStamped()
+        self.body_from_camera.header.frame_id = "body"
+        self.body_from_camera.child_frame_id = "d435i_infra1_optical_frame"
+        translation = self.body_from_camera.transform.translation
+        translation.x, translation.y, translation.z = map(float, matrix[:3, 3])
+        rotation_vector, _ = cv2.Rodrigues(matrix[:3, :3])
+        x, y, z = rotation_vector.ravel()
+        angle = math.hypot(x, y, z)
+        scale = math.sin(angle / 2) / angle if angle else 0.5
+        rotation = self.body_from_camera.transform.rotation
+        rotation.x, rotation.y, rotation.z = x * scale, y * scale, z * scale
+        rotation.w = math.cos(angle / 2)
+
+        self.buffer = Buffer()
+        self.listener = TransformListener(self.buffer, self)
+        self.broadcaster = StaticTransformBroadcaster(self)
+        self.timer = self.create_timer(0.25, self.publish_transform)
+
+    def publish_transform(self):
+        try:
+            camera_from_link = self.buffer.lookup_transform(
+                self.body_from_camera.child_frame_id, "d435i_link", Time()
+            ).transform
+        except TransformException:
+            return
+
+        # Compose VINS body-to-left extrinsics with the driver's left-to-link TF.
+        offset = camera_from_link.translation
+        link_pose = Pose(position=Point(x=offset.x, y=offset.y, z=offset.z),
+                         orientation=camera_from_link.rotation)
+        pose = do_transform_pose(link_pose, self.body_from_camera)
+        transform = TransformStamped()
+        transform.header.stamp = self.get_clock().now().to_msg()
+        transform.header.frame_id = self.body_from_camera.header.frame_id
+        transform.child_frame_id = "d435i_link"
+        transform.transform.translation.x = pose.position.x
+        transform.transform.translation.y = pose.position.y
+        transform.transform.translation.z = pose.position.z
+        transform.transform.rotation = pose.orientation
+        self.broadcaster.sendTransform(transform)
+        self.timer.cancel()
+        self.listener.unregister()
+        self.get_logger().info("Published TF body -> d435i_link from VINS calibration")
+
+
+def main():
+    rclpy.init()
+    node = D435iDepthTransform()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == "__main__":
+    main()

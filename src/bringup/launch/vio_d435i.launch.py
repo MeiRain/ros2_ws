@@ -1,7 +1,15 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    ExecuteProcess,
+    GroupAction,
+    IncludeLaunchDescription,
+    UnsetLaunchConfiguration,
+)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import ExecutableInPackage, FindPackageShare
 
 
@@ -21,7 +29,22 @@ def generate_launch_description():
             default_value=default_vins_config,
             description="Path to the calibrated D435i stereo-IMU configuration.",
         ),
-        IncludeLaunchDescription(PythonLaunchDescriptionSource(camera_launch)),
+        GroupAction([
+            # The RealSense launcher checks the arguments visible in its scope.
+            UnsetLaunchConfiguration("vins_config"),
+            IncludeLaunchDescription(PythonLaunchDescriptionSource(camera_launch)),
+        ]),
+        Node(
+            package="bringup",
+            executable="d435i_depth_tf",
+            parameters=[{"vins_config": ParameterValue(LaunchConfiguration("vins_config"), value_type=str)}],
+            output="screen",
+        ),
+        Node(
+            package="bringup",
+            executable="d435i_depth_cloud",
+            output="screen",
+        ),
         ExecuteProcess(
             # vins_node expects the configuration path as its sole argument.
             cmd=[
